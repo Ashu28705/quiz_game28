@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b18">
+  <title>Host dashboard — QUIZVERSE</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="app-page host-page">
+  <header class="app-nav host-nav shell">
+    <a class="brand" href="/"><span class="brand-mark">Q</span><span>QUIZ<span class="brand-accent">VERSE</span></span></a>
+    <div class="nav-right"><span id="host-status" class="host-status"><i></i> HOST CONSOLE</span><a class="nav-link" href="/">Exit <i data-lucide="arrow-up-right" class="icon-inline" aria-hidden="true"></i></a></div>
+  </header>
+  <main class="host-shell">
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <section id="create-view" class="host-create">
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR STAGE. YOUR RULES.</div><h1>Make it a<br><span class="gradient-text">game night.</span></h1><p class="muted">Build a quick-fire quiz, bring your people in, and let the smartest (or fastest) win.</p>
+      <div class="host-create-grid"><div class="glass-card create-card"><span class="feature-icon violet-icon">✦</span><h2>Start your arena</h2><p>We’ll create a private room and give you a code to share.</p><button id="create-quiz" class="button button-primary button-full"><span id="create-button-text">Create a quiz room</span><i data-lucide="arrow-right" class="icon-inline" aria-hidden="true"></i></button><div class="create-note">Your room is ready in seconds. No setup needed.</div></div><div class="host-preview glass-card"><div class="card-kicker">BUILT FOR LIVE MOMENTS</div><div class="preview-stat"><strong>10<span> SEC</span></strong><small>PER QUESTION</small></div><div class="preview-stat"><strong>+200</strong><small>MAX POINTS</small></div><div class="preview-stat"><strong>∞</strong><small>FRIENDLY RIVALRY</small></div><div class="preview-bottom"><span class="pulse-dot"></span> ALL YOU NEED IS A ROOM CODE</div></div></div>
+    </section>
+    <section id="dashboard-view" class="dashboard" hidden>
+      <div class="dashboard-header"><div><div class="eyebrow"><span class="eyebrow-line"></span> HOST CONTROL ROOM</div><h1>Game <span class="gradient-text">on.</span></h1></div><div class="room-share"><span class="card-kicker">SHARE THIS ROOM CODE</span><div><strong id="host-room-code">------</strong><button id="copy-code" class="icon-button" title="Copy room code" aria-label="Copy room code"><i data-lucide="copy" class="icon-inline" aria-hidden="true"></i></button></div><small>Players join at <b id="share-url"></b></small></div></div>
+      <div class="dashboard-grid"><div class="host-main-column">
+        <div id="question-manager" class="glass-card question-manager">
+          <div class="section-heading"><div><span class="card-kicker">BUILD YOUR QUIZ</span><h2>Question lineup <span class="count-badge" id="question-count">0</span></h2></div><span class="helper-label">4 OPTIONS · 1 RIGHT ANSWER</span></div>
+          <div id="question-list" class="question-list"></div>
+          <form id="question-form" class="question-form"><label for="question-text-input">YOUR QUESTION</label><input id="question-text-input" maxlength="240" placeholder="What would you like to ask?" required>
+            <div class="option-inputs">
+              <label class="option-input"><span>A</span><input name="option" maxlength="120" placeholder="Answer option" required><input type="radio" name="correct" value="0" aria-label="Option A is correct" required></label>
+              <label class="option-input"><span>B</span><input name="option" maxlength="120" placeholder="Answer option" required><input type="radio" name="correct" value="1" aria-label="Option B is correct"></label>
+              <label class="option-input"><span>C</span><input name="option" maxlength="120" placeholder="Answer option" required><input type="radio" name="correct" value="2" aria-label="Option C is correct"></label>
+              <label class="option-input"><span>D</span><input name="option" maxlength="120" placeholder="Answer option" required><input type="radio" name="correct" value="3" aria-label="Option D is correct"></label>
+            </div>
+            <div class="form-footer"><small>Tap the circle beside the right answer.</small><button class="button button-secondary" type="submit">Add question <span aria-hidden="true">+</span></button></div>
+          </form>
+          <div id="host-quiz-controls" class="host-controls"><button id="start-quiz" class="button button-primary" disabled>Start the quiz <span aria-hidden="true">→</span></button><span id="host-control-hint" class="muted">Add at least one question to begin.</span></div>
+        </div>
+        <div id="live-question-card" class="glass-card live-question-card" hidden><div class="section-heading"><div><span class="card-kicker">ON AIR</span><h2 id="host-question-heading">Question 1</h2></div><span class="live-indicator"><i></i> LIVE</span></div><p id="host-question-text" class="host-question-text"></p><div id="host-countdown" class="host-countdown"><span>10</span> <small>SECONDS REMAINING</small></div><div class="host-controls"><button id="end-question" class="button button-secondary">End question & reveal <span aria-hidden="true">→</span></button><span class="muted">Answers lock automatically at zero.</span></div></div>
+        <div id="host-results-card" class="glass-card host-results-card" hidden><div class="section-heading"><div><span class="card-kicker">ROUND WRAPPED</span><h2>Answer revealed</h2></div><span class="correct-answer-badge">✓ <span id="correct-answer-label">Correct answer</span></span></div><p id="results-question-text" class="muted"></p><div class="host-controls"><button id="next-question" class="button button-primary">Next question <span aria-hidden="true">→</span></button><span id="next-question-hint" class="muted"></span></div></div>
+        <div id="host-finished-card" class="glass-card host-finished-card" hidden><span class="card-kicker">FINAL STANDINGS</span><h2>That’s a wrap.</h2><div id="final-host-leaderboard" class="leaderboard"></div><button id="create-another-quiz" class="button button-primary">Create another quiz <i data-lucide="arrow-right" class="icon-inline" aria-hidden="true"></i></button></div>
+      </div><aside class="glass-card host-sidebar"><div class="section-heading"><div><span class="card-kicker">IN THE ARENA</span><h2><span id="host-player-count">0</span> players</h2></div><span class="live-indicator"><i></i> LIVE</span></div><div id="host-player-list" class="player-list host-player-list"></div><div class="sidebar-divider"></div><div class="section-heading"><div><span class="card-kicker">THE LEADERBOARD</span><h2>Top players</h2></div></div><div id="host-leaderboard" class="leaderboard compact-leaderboard"></div><div class="host-sidebar-foot"><span class="online-dot"></span> Updates in real time</div></aside></div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='js/socket.io.min.js') }}"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>lucide.createIcons();</script>
+  <script src="{{ url_for('static', filename='js/host.js') }}"></script>
+</body>
+</html>

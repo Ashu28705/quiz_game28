@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b18">
+  <title>QUIZVERSE — Think fast. Rise higher.</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="landing-page">
+  <nav class="site-nav shell">
+    <a class="brand" href="/" aria-label="Quizverse home"><span class="brand-mark">Q</span><span>QUIZ<span class="brand-accent">VERSE</span></span></a>
+    <div class="nav-right"><span class="live-indicator"><i></i> LIVE QUIZZES</span><a class="nav-link" href="/host">Host a game <i data-lucide="arrow-up-right" class="icon-inline" aria-hidden="true"></i></a></div>
+  </nav>
+  <main class="hero shell">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-line"></span> THE LIVE KNOWLEDGE ARENA</div>
+      <h1>Think fast.<br><span class="gradient-text">Rise higher.</span></h1>
+      <p class="hero-description">Big questions. Ten seconds. One leaderboard.<br>Jump into the arena and see what you’re made of.</p>
+      <div class="hero-actions"><a class="button button-primary button-large" href="/play">Join a game <i data-lucide="arrow-right" class="icon-inline" aria-hidden="true"></i></a><a class="button button-quiet button-large" href="/host">Create a quiz <i data-lucide="arrow-up-right" class="icon-inline" aria-hidden="true"></i></a></div>
+      <div class="hero-meta"><span><i class="tiny-check">✓</i> Free to play</span><span><i class="tiny-check">✓</i> No account needed</span></div>
+    </div>
+    <div class="hero-visual" aria-label="Quiz leaderboard preview">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="float-chip chip-live"><span class="pulse-dot"></span> MATCH IN PROGRESS</div>
+      <div class="arena-card">
+        <div class="arena-card-top"><span class="mini-label">GLOBAL ARENA <i class="signal-bars"><b></b><b></b><b></b></i></span><span class="round-tag">ROUND 04 / 10</span></div>
+        <div class="arena-question">Which planet has the<br>most moons?</div>
+        <div class="arena-timer"><span class="timer-number">07</span><span class="timer-label">SECONDS<br>REMAINING</span><span class="timer-ring"></span></div>
+        <div class="arena-options"><div><b>A</b> Jupiter <span>34%</span></div><div class="option-selected"><b>B</b> Saturn <span>52%</span><i>✓</i></div><div><b>C</b> Neptune <span>09%</span></div><div><b>D</b> Uranus <span>05%</span></div></div>
+        <div class="arena-footer"><span><i class="online-dot"></i> 1,284 PLAYERS</span><span>LIVE NOW</span></div>
+      </div>
+      <div class="float-chip chip-score"><span>✦</span> +184 PTS</div>
+      <div class="visual-caption"><span class="caption-line"></span> KNOWLEDGE, WITH A HEARTBEAT.</div>
+    </div>
+  </main>
+  <section class="feature-strip shell"><div><span class="feature-icon violet-icon">⌁</span><span><strong>10 seconds to shine</strong><small>Quick-fire rounds keep you sharp.</small></span></div><div><span class="feature-icon cyan-icon">↗</span><span><strong>Climb the leaderboard</strong><small>Speed and smarts both count.</small></span></div><div><span class="feature-icon green-icon">◎</span><span><strong>Play together, live</strong><small>Every answer changes the game.</small></span></div></section>
+  <footer class="landing-footer shell"><span>© 2026 QUIZVERSE</span><span>MADE FOR THE MOMENT.</span></footer>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
